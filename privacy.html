@@ -4,361 +4,141 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Datenschutzerklärung – Gutschein-Helfer</title>
-<meta name="description" content="Datenschutzerklärung der Chrome-Erweiterung Gutschein-Helfer: alle Daten bleiben lokal auf dem Mac, kein Server des Entwicklers, keine Analyse, kein Tracking.">
-<meta name="color-scheme" content="light">
 <style>
-  :root {
-    --bg: #ffffff;
-    --soft: #f6f6f6;
-    --ink: #000000;
-    --muted: #545454;
-    --line: #e2e2e2;
-    --accent: #06C167;
-    --accent-ink: #05693a;
-    --warn-bg: #fff7e6;
-    --warn-line: #e6c77a;
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  }
-  .wrap { max-width: 860px; margin: 0 auto; padding: 40px 20px 80px; }
-  header.doc { border-bottom: 2px solid var(--ink); padding-bottom: 24px; margin-bottom: 28px; }
-  .kicker { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 8px; }
-  h1 { font-size: 34px; line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 10px; font-weight: 800; }
-  .lead { font-size: 18px; color: var(--muted); margin: 0 0 18px; }
-  dl.meta { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; font-size: 14px; }
-  dl.meta dt { color: var(--muted); }
-  dl.meta dd { margin: 0; }
-  a { color: #0a58ca; text-underline-offset: 2px; }
-  a:hover { color: #063f91; }
-  a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-  nav.toc { background: var(--soft); border-radius: 16px; padding: 22px 24px; margin: 0 0 32px; }
-  nav.toc h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; }
-  nav.toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 36px; }
-  nav.toc li { margin: 4px 0; break-inside: avoid; }
-  nav.toc a { text-decoration: none; }
-  nav.toc a:hover { text-decoration: underline; }
-  section { margin: 0 0 34px; }
-  h2 { font-size: 24px; line-height: 1.25; letter-spacing: -0.01em; margin: 0 0 12px; font-weight: 750; }
-  h2 .num { color: var(--accent-ink); font-variant-numeric: tabular-nums; margin-right: 6px; }
-  h3 { font-size: 17px; margin: 22px 0 8px; }
-  p { margin: 0 0 14px; }
-  ul, ol { margin: 0 0 14px; padding-left: 24px; }
-  li { margin: 5px 0; }
-  .box {
-    background: var(--soft);
-    border-left: 5px solid var(--accent);
-    border-radius: 4px 14px 14px 4px;
-    padding: 20px 24px;
-    margin: 0 0 30px;
-  }
-  .box h2 { font-size: 18px; margin-bottom: 8px; }
-  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
-  .note {
-    background: var(--warn-bg);
-    border: 1px solid var(--warn-line);
-    border-radius: 12px;
-    padding: 16px 20px;
-    margin: 18px 0;
-  }
-  .note p:last-child { margin-bottom: 0; }
-  .tablewrap { overflow-x: auto; margin: 0 0 18px; -webkit-overflow-scrolling: touch; }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; min-width: 620px; }
-  caption { text-align: left; font-size: 13px; color: var(--muted); padding: 0 0 8px; }
-  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
-  thead th { background: var(--soft); border-bottom: 2px solid var(--ink); font-size: 13px; }
-  tbody th { font-weight: 600; }
-  tbody th { width: 22%; }
-  tbody td:nth-child(3) { width: 22%; }
-  td code, th code { white-space: nowrap; overflow-wrap: normal; }
-  code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-    font-size: 0.9em;
-    background: var(--soft);
-    border-radius: 5px;
-    padding: 1px 5px;
-    overflow-wrap: anywhere;
-  }
-  pre {
-    background: #111111;
-    color: #f2f2f2;
-    border-radius: 12px;
-    padding: 14px 16px;
-    overflow-x: auto;
-    font-size: 13px;
-    line-height: 1.55;
-    margin: 0 0 14px;
-  }
-  pre code { background: transparent; color: inherit; padding: 0; }
-  hr { border: 0; border-top: 1px solid var(--line); margin: 36px 0; }
-  footer.doc { border-top: 1px solid var(--line); padding-top: 20px; color: var(--muted); font-size: 13px; }
-  .en { background: #f9fbfa; border: 1px solid var(--line); border-radius: 16px; padding: 26px 26px 10px; }
-  .en h2 { margin-bottom: 6px; }
-  .langtag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-ink); border: 1px solid var(--accent); border-radius: 999px; padding: 2px 10px; margin-bottom: 10px; }
-  @media (max-width: 640px) {
-    h1 { font-size: 28px; }
-    h2 { font-size: 21px; }
-    nav.toc ol { columns: 1; }
-    dl.meta { grid-template-columns: 1fr; gap: 0; }
-    dl.meta dt { margin-top: 6px; }
-    .en { padding: 20px 18px 4px; }
-  }
-  @media print {
-    body { font-size: 11pt; }
-    .wrap { max-width: none; padding: 0; }
-    nav.toc { display: none; }
-    a { color: inherit; text-decoration: none; }
-    pre { background: #f2f2f2; color: #000; border: 1px solid #ccc; }
-    .en, .box, .note { border: 1px solid #ccc; background: #fff; }
-  }
+  :root { --fg:#111; --mut:#555; --line:#e5e5e5; --soft:#f6f6f6; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#fff; color:var(--fg); font:16px/1.6 -apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif; }
+  main { max-width: 760px; margin:0 auto; padding:40px 22px 80px; }
+  h1 { font-size:30px; line-height:1.2; letter-spacing:-.4px; margin:0 0 6px; }
+  .lead { color:var(--mut); margin:0 0 28px; }
+  h2 { font-size:20px; margin:34px 0 8px; letter-spacing:-.2px; }
+  p, li { color:#222; }
+  ul { padding-left:22px; }
+  .box { background:var(--soft); border-radius:12px; padding:16px 18px; margin:18px 0; }
+  .box b { display:block; margin-bottom:4px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; margin:10px 0 6px; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { background:var(--soft); font-weight:600; }
+  code { background:var(--soft); padding:1px 5px; border-radius:4px; font-size:13px; }
+  .en { margin-top:44px; padding-top:12px; border-top:1px solid var(--line); }
+  footer { margin-top:44px; color:var(--mut); font-size:13px; border-top:1px solid var(--line); padding-top:14px; }
+  a { color:#0b57d0; }
 </style>
 </head>
 <body>
-<div class="wrap">
-
-<header class="doc">
-  <p class="kicker">Gutschein-Helfer · Datenschutz</p>
+<main>
   <h1>Datenschutzerklärung</h1>
-  <p class="lead">Für die Chrome-Erweiterung „Gutschein-Helfer“ und den zugehörigen lokalen Helfer für macOS. Kurz gesagt: Alle Daten bleiben auf deinem Mac. Es gibt keinen Server des Entwicklers, keine Analyse und kein Tracking.</p>
-  <dl class="meta">
-    <dt>Gültig ab</dt><dd>20. Dezember 2026</dd>
-    <dt>Gilt für</dt><dd>Gutschein-Helfer, Version 0.7.1 (Chrome-Erweiterung und lokaler Helfer)</dd>
-    <dt>Verantwortlich</dt><dd>Ivan, Einzelentwickler (Privatprojekt)</dd>
-    <dt>Kontakt</dt><dd><a href="mailto:ivanescamillardz@gmail.com">ivanescamillardz@gmail.com</a></dd>
-  </dl>
-</header>
+  <p class="lead">Gutschein-Helfer – Chrome-Erweiterung. Stand: 20. Dezember 2026 · Version 2.0.0</p>
 
-<nav class="toc" aria-label="Inhalt">
-  <h2>Inhalt</h2>
-  <ol>
-    <li><a href="#kurzfassung">Kurzfassung</a></li>
-    <li><a href="#verantwortlich">Wer ist verantwortlich?</a></li>
-    <li><a href="#aufbau">Wie das Produkt aufgebaut ist</a></li>
-    <li><a href="#daten">Welche Daten werden verarbeitet?</a></li>
-    <li><a href="#empfaenger">Wohin gehen die Daten?</a></li>
-    <li><a href="#browser">Was die Erweiterung im Browser tut</a></li>
-    <li><a href="#rechtsgrundlagen">Rechtsgrundlagen</a></li>
-    <li><a href="#loeschung">Speicherdauer und Löschung</a></li>
-    <li><a href="#sicherheit">Sicherheit und ehrliche Grenzen</a></li>
-    <li><a href="#rechte">Deine Rechte</a></li>
-    <li><a href="#werbung">Keine Werbung, kein Tracking</a></li>
-    <li><a href="#aenderungen">Änderungen dieser Erklärung</a></li>
-    <li><a href="#english">English summary</a></li>
-  </ol>
-</nav>
-
-<section id="kurzfassung" aria-labelledby="h-kurz">
   <div class="box">
-    <h2 id="h-kurz">Kurzfassung</h2>
-    <p>Gutschein-Helfer ist eine Erweiterung für Google Chrome zusammen mit einem kleinen Helfer-Programm, das auf deinem eigenen Mac läuft. Es gibt <strong>keinen Server des Entwicklers</strong>: Es werden keine Daten an mich gesendet, keine Nutzungsstatistiken erhoben, keine Werbung ausgeliefert und keine Daten verkauft oder an Dritte weitergegeben.</p>
-    <p>Alles, was du einträgst — Name, Liefer-E-Mail, Karte, Gutschein-Codes, der Gmail-Zugriff und die Anmeldung im Mitarbeiterportal — bleibt in Dateien auf deinem Mac, die nur dein Benutzerkonto lesen kann. Daten fließen ausschließlich direkt zwischen deinem Mac und den Diensten, die du selbst auswählst: dem Gutschein-Shop (Vouchers-at-Work bzw. dessen Zahlungsseite), deinem Gmail-Konto (nur Lesezugriff) und deinem Uber-/Uber-Eats-Konto. Du kannst alles löschen, indem du den Ordner <code>~/.cb-voucher</code> entfernst (siehe <a href="#loeschung">Abschnitt 7</a>).</p>
-  </div>
-</section>
-
-<section id="verantwortlich" aria-labelledby="h-verantwortlich">
-  <h2 id="h-verantwortlich"><span class="num">1.</span>Wer ist verantwortlich?</h2>
-  <p>Verantwortlich für die Erweiterung und den Helfer ist der Entwickler:</p>
-  <ul>
-    <li>Ivan, Privatperson, Einzelprojekt „Gutschein-Helfer“</li>
-    <li>Kontakt: <a href="mailto:ivanescamillardz@gmail.com">ivanescamillardz@gmail.com</a></li>
-  </ul>
-  <p>Es handelt sich um ein unabhängiges Projekt. Es besteht keine Verbindung zu DHL, Corporate Benefits, Vouchers-at-Work, Uber, Uber Eats oder Lieferando; diese Unternehmen sind keine Verantwortlichen und haben das Projekt nicht beauftragt oder freigegeben.</p>
-</section>
-
-<section id="aufbau" aria-labelledby="h-aufbau">
-  <h2 id="h-aufbau"><span class="num">2.</span>Wie das Produkt aufgebaut ist</h2>
-  <p>Gutschein-Helfer besteht aus zwei Teilen:</p>
-  <ol>
-    <li><strong>Die Chrome-Erweiterung.</strong> Sie blendet auf den Checkout-Seiten von Uber Eats und Lieferando ein kleines Fenster ein, erkennt den Bestellbetrag, startet auf deinen Klick den Gutscheinkauf und trägt einen Gutschein-Code in ein Gutscheinfeld ein. Sie hat kein eigenes Backend und spricht nur mit dem Helfer auf deinem Mac (Adresse <code>127.0.0.1:18765</code> bzw. <code>localhost:18765</code>).</li>
-    <li><strong>Der lokale Helfer.</strong> Ein Programm (Python 3), das du einmal auf deinem Mac installierst. Er speichert deine Angaben in <code>~/.cb-voucher</code>, öffnet ein sichtbares Chrome-Fenster für den Gutscheinkauf, liest Gutschein-Mails aus deinem Gmail-Postfach und legt die Codes in einer lokalen Geldbörse ab. Er hört nur auf die lokale Adresse <code>127.0.0.1</code>, ist also nicht aus dem Internet erreichbar.</li>
-  </ol>
-  <p>Der Helfer wird <strong>nicht</strong> mit der Erweiterung aus dem Chrome Web Store ausgeliefert. Du installierst ihn selbst von deinem Projektordner. Ohne ihn funktioniert die Erweiterung nicht.</p>
-</section>
-
-<section id="daten" aria-labelledby="h-daten">
-  <h2 id="h-daten"><span class="num">3.</span>Welche Daten werden verarbeitet?</h2>
-  <p>Es werden nur die Daten verarbeitet, die für den Gutscheinkauf und das Einlösen nötig sind. Alle Angaben werden <strong>auf deinem Mac</strong> gespeichert, in Dateien mit dem Rechtestatus <code>0600</code> (nur dein Benutzerkonto darf lesen und schreiben) in einem Ordner mit <code>0700</code>.</p>
-
-  <div class="tablewrap">
-    <table>
-      <caption>Lokal gespeicherte Daten in <code>~/.cb-voucher</code></caption>
-      <thead>
-        <tr><th scope="col">Daten</th><th scope="col">Wozu</th><th scope="col">Wo gespeichert</th><th scope="col">Wie lange</th></tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row">Vorname, Nachname</th><td>Stehen auf der Rechnung des Gutschein-Shops und werden für die Bestellung gebraucht.</td><td><code>profile.json</code></td><td>Bis du sie löschst oder den Ordner entfernst.</td></tr>
-        <tr><th scope="row">Liefer-E-Mail-Adresse (deine Gmail-Adresse)</th><td>An diese Adresse schickt der Shop den Gutschein-Code; der Helfer sucht in genau diesem Postfach nach der Mail.</td><td><code>profile.json</code></td><td>Bis du sie löschst oder den Ordner entfernst.</td></tr>
-        <tr><th scope="row">Optional: Anrede, Rechnungsadresse (Straße, PLZ, Ort, Land)</th><td>Nur wenn du sie in der Einrichtung einträgst; sonst wird die Adresse deiner Uber-Eats-Bestellung für das Shop-Formular verwendet.</td><td><code>profile.json</code></td><td>Bis du sie löschst oder den Ordner entfernst.</td></tr>
-        <tr><th scope="row">Karteninhaber, Kartennummer, Ablaufdatum</th><td>Deine Visa-/Mastercard für den Gutscheinkauf. Die Daten werden beim Bezahlen in die Zahlungsseite des Shops eingetragen.</td><td><code>card.json</code></td><td>Bis du die Karte in der Einrichtung mit „Karte entfernen“ löschst oder den Ordner entfernst.</td></tr>
-        <tr><th scope="row">Prüfziffer (CVC)</th><td>Wird nur benutzt, um die Karte beim Gutscheinkauf zu verifizieren. Sie wird nicht auf der Festplatte gespeichert, sondern nur im Arbeitsspeicher des Helfers gehalten, bis dieser neu startet.</td><td>nur Arbeitsspeicher</td><td>Ende der Helfer-Sitzung</td></tr>
-        <tr><th scope="row">Gutschein-Codes: Kartennummer, PIN, Wert, Restguthaben</th><td>Zum Einlösen in deinem Uber-Konto und zur Anzeige deines Guthabens.</td><td><code>wallet.json</code></td><td>Bis du die Karte in der lokalen Übersicht löschst oder den Ordner entfernst.</td></tr>
-        <tr><th scope="row">Gmail-Zugriffstoken (OAuth, Berechtigung <code>gmail.readonly</code>)</th><td>Der Helfer darf in deinem eigenen Postfach nach Gutschein-Mails des Shops suchen und Kartennummer/PIN daraus lesen.</td><td><code>google_token.json</code></td><td>Bis du es löschst oder den Zugriff in deinem Google-Konto widerrufst.</td></tr>
-        <tr><th scope="row">Anmeldung im Mitarbeiterportal</th><td>Die Anmeldung machst <strong>du selbst</strong> im sichtbaren Chrome-Fenster. Der Helfer liest deine Zugangsdaten nicht mit. Gespeichert wird nur die Sitzung (Cookies) im Browserprofil.</td><td><code>chrome-profile/</code></td><td>Bis du das Profil löschst oder dich abmeldest.</td></tr>
-        <tr><th scope="row">Betriebsprotokolle, Screenshots, Debug-Berichte des Helfers</th><td>Fehlersuche und Nachvollziehen eines Kaufs. Gutschein-Codes werden nicht in die Protokolle geschrieben. Screenshots und Debug-Berichte können Ausschnitte der Shop-Seiten enthalten.</td><td><code>daemon.log</code>, <code>daemon.err.log</code>, <code>shots/</code>, <code>debug_reports.jsonl</code></td><td>Bis du sie löschst oder den Ordner entfernst.</td></tr>
-        <tr><th scope="row">Einstellungen des Helfers (z. B. Abfrage für Gmail, Port, Höchstbetrag)</th><td>Betrieb des Helfers.</td><td><code>config.json</code></td><td>Bis du sie löschst oder den Ordner entfernst.</td></tr>
-      </tbody>
-    </table>
+    <b>Kurzfassung</b>
+    Gutschein-Helfer hat keinen Server des Entwicklers. Es gibt kein Konto, keine Anmeldung beim Entwickler, keine
+    Statistik, keine Werbung und kein Tracking. Deine Angaben (Name, E-Mail, Karte, Gutschein-Codes) bleiben
+    ausschließlich in deinem eigenen Chrome-Profil (<code>chrome.storage.local</code>) und werden nur an die Dienste
+    übertragen, die du selbst für den Kauf benutzt: das Mitarbeiterportal, den Gutschein-Shop, den Zahlungsdienst
+    und – zum Einlösen – dein Uber-Konto.
   </div>
 
-  <p>Nicht verarbeitet werden: IP-Adresse (außer in den Server-Logs der besuchten Websites selbst, die der Entwickler nicht sieht), Standortdaten, Geräte-Kennungen, Browser-Verlauf, Angaben zu Gesundheit, politische Meinungen, biometrische Daten, Nutzungs- oder Klickstatistiken. Es gibt kein Profiling und keine automatisierte Entscheidungsfindung.</p>
-  <p>Die Erweiterung überträgt an den Entwickler <strong>keine Daten</strong>. Die Berechtigung <code>storage</code>, die im Manifest steht, wird derzeit nicht zum Speichern personenbezogener Daten verwendet; deine Einstellungen liegen im lokalen Helfer. Im Chrome-Speicher der Erweiterung werden höchstens kleine technische Merker (etwa „Helfer erreichbar“) gehalten.</p>
-</section>
+  <h2>1. Wer ist verantwortlich?</h2>
+  <p>Privater Entwickler (Einzelperson): Ivan Escamilla. Kontakt:
+  <a href="mailto:ivanescamillardz@gmail.com">ivanescamillardz@gmail.com</a>. Gutschein-Helfer ist ein unabhängiges
+  Privatprojekt und steht in keiner Verbindung zu DHL, Vouchers-at-Work, Mollie, Uber oder Uber Eats.</p>
 
-<section id="empfaenger" aria-labelledby="h-empfaenger">
-  <h2 id="h-empfaenger"><span class="num">4.</span>Wohin gehen die Daten?</h2>
-  <p>Daten fließen nur zwischen deinem Mac und den Diensten, die du für den Kauf und das Einlösen auswählst. Eine Übermittlung an den Entwickler findet nicht statt.</p>
+  <h2>2. Wie das Produkt aufgebaut ist</h2>
+  <p>Die Erweiterung besteht aus einer einzigen Chrome-Erweiterung. Es gibt keine Begleit-Software, keinen lokalen
+  Server und keine Server des Entwicklers. Alle Abläufe laufen in deinem Browser: Der Hintergrundprozess der
+  Erweiterung öffnet im Hintergrund Tabs auf den Shops, füllt die Formulare mit deinen gespeicherten Angaben aus
+  und liest auf der Bestellseite den Gutschein-Code aus der dort verlinkten PDF-Datei. Die Speicherung erfolgt
+  ausschließlich lokal über <code>chrome.storage.local</code> im Profil deines Chrome-Browsers.</p>
 
-  <div class="tablewrap">
-    <table>
-      <caption>Empfänger und Zwecke — nur auf deine Veranlassung</caption>
-      <thead>
-        <tr><th scope="col">Empfänger</th><th scope="col">Welche Daten</th><th scope="col">Zweck</th><th scope="col">Rahmen</th></tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row">Gutschein-Shop <code>deu.vouchers-at-work.com</code> (Vouchers-at-Work) und dessen Zahlungsseite beim Zahlungsdienst <strong>Mollie</strong></th><td>Name, E-Mail, ggf. Rechnungsadresse, Kartendaten</td><td>Bestellung und Bezahlung des Gutscheins. Die Kartendaten gibst du auf der Zahlungsseite des Shops ein; der Helfer füllt sie dort aus deinen lokal gespeicherten Angaben ein.</td><td>Es gelten die Datenschutzhinweise von Vouchers-at-Work und Mollie.</td></tr>
-        <tr><th scope="row"><strong>Google (Gmail API)</strong></th><td>Lesezugriff auf Gutschein-Mails in deinem Postfach; das Token bleibt lokal</td><td>Der Gutschein-Code wird automatisch abgerufen.</td><td>Es gelten die Google-Datenschutzerklärung und die Google-API-Nutzungsbedingungen; Berechtigung nur <code>gmail.readonly</code> (lesen), kein Senden, kein Löschen.</td></tr>
-        <tr><th scope="row"><strong>Uber / Uber Eats</strong> (<code>uber.com</code>, <code>ubereats.com</code>)</th><td>Gutschein-Code (Einlösung im eigenen Uber-Konto), Bestellbetrag auf der Checkout-Seite (nur lesen)</td><td>Guthaben einlösen und beim Bezahlen anrechnen.</td><td>Es gelten die Datenschutzhinweise von Uber.</td></tr>
-        <tr><th scope="row"><strong>Mitarbeiterportal</strong> (DHL Mitarbeiterangebote / Corporate Benefits)</th><td>Deine Anmeldung, die du selbst im Browserfenster vornimmst; der Helfer nutzt den weitergeleiteten Shop-Link</td><td>Zugang zum vergünstigten Angebot.</td><td>Es gelten die Bedingungen des Portals und deines Arbeitgebers.</td></tr>
-        <tr><th scope="row"><strong>Google Chrome Web Store</strong></th><td>Technische Daten der Installation und von Updates</td><td>Bereitstellung der Erweiterung.</td><td>Von Google gesteuert, nicht vom Entwickler; es gelten die Datenhinweise von Google.</td></tr>
-      </tbody>
-    </table>
+  <h2>3. Welche Daten werden gespeichert und verarbeitet?</h2>
+  <table>
+    <tr><th>Daten</th><th>Zweck</th><th>Wo gespeichert</th><th>Wie lange</th></tr>
+    <tr><td>Vorname, Nachname, E-Mail-Adresse</td><td>Rechnungsadresse beim Gutschein-Shop; E-Mail für die Bestellbestätigung</td><td><code>chrome.storage.local</code></td><td>Bis du sie in den Einstellungen änderst oder die Erweiterung entfernst</td></tr>
+    <tr><td>Karteninhaber, Kartennummer, Ablaufdatum, Prüfziffer (CVC)</td><td>Bezahlen des Gutscheins beim Shop über den Zahlungsdienst Mollie</td><td><code>chrome.storage.local</code></td><td>Bis du in den Einstellungen „Karte entfernen“ wählst oder die Erweiterung entfernst</td></tr>
+    <tr><td>Gutschein-Codes und Guthaben („Geldbörse“)</td><td>Gutschein-Codes kaufen, aufbewahren und in deinem Uber-Konto einlösen</td><td><code>chrome.storage.local</code></td><td>Bis du den Eintrag löschst oder die Erweiterung entfernst</td></tr>
+    <tr><td>Status des laufenden Kaufs (Schritt, Betrag, Fehlermeldung)</td><td>Fortschrittsanzeige und Wiederaufnahme nach Seitenwechsel</td><td><code>chrome.storage.local</code></td><td>Bis zum nächsten Kauf oder Entfernen der Erweiterung</td></tr>
+  </table>
+  <p>Nicht verarbeitet werden: Passwörter oder Zugangsdaten zum Mitarbeiterportal (die Anmeldung machst du selbst im
+  Browser; die Erweiterung liest sie nicht), E-Mail-Postfächer oder E-Mail-Inhalte, Standortdaten, Geräte-Kennungen,
+  Browser-Verlauf, Gesundheitsdaten, biometrische Daten, Nutzungs- oder Klickstatistiken. Es gibt keine Analyse, kein
+  Profiling und keine automatisierte Entscheidungsfindung. Die Erweiterung enthält keine Fern-Code-Ausführung und
+  lädt keinen Code nach.</p>
+
+  <h2>4. Wohin gehen die Daten?</h2>
+  <p>Nur an die Dienste, die für den von dir gestarteten Kauf notwendig sind – jeweils direkt aus deinem Browser
+  heraus, ohne Umweg über den Entwickler:</p>
+  <ul>
+    <li><b>dhl.mitarbeiterangebote.de</b> (Mitarbeiterportal) – Angebotsseite öffnen, „Zum Onlineshop“ klicken.</li>
+    <li><b>deu.vouchers-at-work.com</b> (Gutschein-Shop) – Warenkorb, Rechnungsadresse, Bestellabschluss; Abruf der
+    Gutschein-PDF aus deiner Bestellung.</li>
+    <li><b>js.mollie.com</b> (Zahlungsdienst Mollie) – Eingabe der Kartendaten in die Kartenfelder des Shops.</li>
+    <li><b>wallet.uber.com / ubereats.com</b> (Uber) – Bestellwert erkennen, Gutschein-Code in deinem Uber-Konto
+    einlösen.</li>
+  </ul>
+  <p>Diese Dienste verarbeiten die Daten nach ihren eigenen Datenschutzbestimmungen. Der Entwickler erhält keine
+  Kopie und hat keinen Zugriff darauf. Es werden keine Daten verkauft oder zu Werbezwecken weitergegeben.</p>
+
+  <h2>5. Was die Erweiterung im Browser tut (Berechtigungen)</h2>
+  <ul>
+    <li><code>storage</code> – speichert die oben genannten Angaben lokal in deinem Browserprofil.</li>
+    <li><b>dhl.mitarbeiterangebote.de / *.mitarbeiterangebote.de</b> – auf der Angebotsseite den Link zum Shop anklicken.</li>
+    <li><b>*.vouchers-at-work.com</b> – Formulare im Gutschein-Shop ausfüllen, Bestellung abschließen, Gutschein-PDF lesen.</li>
+    <li><b>js.mollie.com</b> – die vier Kartenfelder des Zahlungsdienstes ausfüllen.</li>
+    <li><b>*.ubereats.com / *.uber.com</b> – Bestellbetrag im Checkout erkennen, Angebot anzeigen, Gutschein-Code in
+    der Uber-Geldbörse einlösen.</li>
+  </ul>
+  <p>Die Erweiterung handelt nur auf diesen Seiten und nur nachdem du den Kauf in der Erweiterung gestartet hast.</p>
+
+  <h2>6. Rechtsgrundlagen (DSGVO)</h2>
+  <p>Die Verarbeitung erfolgt zur Durchführung des von dir ausgelösten Kaufs und zur Bereitstellung der von dir
+  gewünschten Funktion (Art. 6 Abs. 1 lit. b DSGVO) sowie auf Grundlage deiner Einwilligung durch das Speichern
+  deiner Angaben (Art. 6 Abs. 1 lit. a DSGVO), die du jederzeit widerrufen kannst, indem du die Angaben löschst
+  oder die Erweiterung entfernst.</p>
+
+  <h2>7. Speicherdauer und Löschung</h2>
+  <p>Alle Daten liegen ausschließlich lokal in deinem Browserprofil. Du kannst Name/E-Mail in den Einstellungen
+  ändern, die Karte mit „Karte entfernen“ löschen und die gesamten Daten entfernen, indem du die Erweiterung in
+  Chrome deinstallierst (Chrome löscht dann auch <code>chrome.storage.local</code>). Der Entwickler hat keine
+  Kopie und kann daher nichts für dich löschen.</p>
+
+  <h2>8. Sicherheit und ehrliche Grenzen</h2>
+  <p>Die Daten liegen im Speicher deines Chrome-Profils und sind damit durch dein Benutzerkonto und deinen Browser
+  geschützt – aber nicht durch eine zusätzliche Verschlüsselung. Wer Zugriff auf dein entsperrtes Chrome-Profil
+  hat, kann sie sehen. Bewahre deine Karte daher wie eine Geldbörse auf und nutze die Erweiterung nur auf einem
+  Rechner, dem du vertraust. Gutschein-Codes sind wie Bargeld: Teile sie mit niemandem.</p>
+
+  <h2>9. Deine Rechte</h2>
+  <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und
+  Widerspruch sowie das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Da der Entwickler keine
+  Daten über dich speichert, lassen sich Auskunfts- und Löschansprüche praktisch direkt in deinem Browser erfüllen
+  (Einstellungen oder Deinstallation). Bei Fragen: <a href="mailto:ivanescamillardz@gmail.com">ivanescamillardz@gmail.com</a>.</p>
+
+  <h2>10. Keine Werbung, kein Tracking</h2>
+  <p>Die Erweiterung enthält keine Werbung, keine Analysewerkzeuge, keine Telemetrie und keine Affiliate- oder
+  Tracking-Pixel. Es werden keine Nutzungsdaten an den Entwickler oder Dritte gemeldet.</p>
+
+  <h2>11. Änderungen dieser Erklärung</h2>
+  <p>Wenn sich Funktionen oder Datenflüsse ändern, wird diese Erklärung angepasst und das Datum oben aktualisiert.
+  Die jeweils aktuelle Fassung ist unter dieser Adresse abrufbar.</p>
+
+  <div class="en" lang="en">
+    <h2>Privacy policy — summary (English)</h2>
+    <p>Gutschein-Helfer is a Chrome extension with no developer server, no account, no analytics, no ads and no
+    tracking. Everything you enter (first/last name, e-mail, card holder, card number, expiry, CVC) and your
+    gift-card codes are stored only in your own Chrome profile (<code>chrome.storage.local</code>). The extension
+    reads and fills pages only on the sites needed for the purchase you start: the employee-benefits portal
+    (dhl.mitarbeiterangebote.de), the gift-card shop (deu.vouchers-at-work.com), the payment provider's card
+    fields (js.mollie.com) and Uber Eats / Uber Wallet (ubereats.com, uber.com). It does not read your e-mails,
+    does not store your portal password, loads no remote code and sends no data to the developer. Remove the data
+    by clearing the fields in the options page or by uninstalling the extension. Contact:
+    ivanescamillardz@gmail.com. Full details in the German text above.</p>
   </div>
 
-  <p>Darüber hinaus gilt:</p>
-  <ul>
-    <li><strong>Kein Server des Entwicklers.</strong> Es gibt keine Backend-Datenbank, kein Konto beim Entwickler, keine Cloud-Synchronisation.</li>
-    <li><strong>Keine Analyse, keine Telemetrie, kein Tracking, keine Werbung.</strong> Die Erweiterung enthält keine Analyse-Werkzeuge und keine Werbe-IDs.</li>
-    <li><strong>Kein Verkauf, keine Weitergabe.</strong> Daten werden nicht verkauft, nicht vermietet und nicht zu anderen Zwecken an Dritte gegeben als den oben genannten, von dir ausgelösten Vorgängen.</li>
-    <li><strong>Keine Weitergabe an Dritte außerhalb der genannten Dienste.</strong> Die genannten Anbieter (Google, Uber, Vouchers-at-Work, Mollie) können Daten in ihren eigenen Rechenzentren auch außerhalb der EU verarbeiten; darauf hat der Entwickler keinen Einfluss, und es richtet sich nach deren eigenen Datenschutzhinweisen.</li>
-  </ul>
-</section>
-
-<section id="browser" aria-labelledby="h-browser">
-  <h2 id="h-browser"><span class="num">5.</span>Was die Erweiterung im Browser tut</h2>
-  <ul>
-    <li><strong>Inhalts-Skript auf <code>lieferando.de</code>, <code>*.lieferando.de</code>, <code>*.ubereats.com</code>, <code>*.uber.com</code>:</strong> Es liest auf diesen Seiten den sichtbaren Seitentext (z. B. den Bestellbetrag) und zeigt ein Fenster mit deinem Guthaben. Erst wenn du einen Knopf in diesem Fenster drückst, wird ein Gutschein-Code in ein Gutscheinfeld eingetragen oder ein Kauf gestartet. Die Auswertung findet auf deinem Gerät statt; es werden keine Seiteninhalte an den Entwickler geschickt.</li>
-    <li><strong>Verbindung zum lokalen Helfer:</strong> Die Erweiterung ruft ausschließlich <code>http://127.0.0.1:18765</code> bzw. <code>http://localhost:18765</code> auf. Das ist dein eigener Mac.</li>
-    <li><strong>Kein Remote-Code.</strong> Alle Programme der Erweiterung sind im Paket enthalten; es wird kein Code aus dem Internet nachgeladen.</li>
-    <li><strong>Keine Anmeldung bei der Erweiterung.</strong> Die Erweiterung hat kein Benutzerkonto; sie funktioniert nur, solange der Helfer auf deinem Mac läuft.</li>
-  </ul>
-</section>
-
-<section id="rechtsgrundlagen" aria-labelledby="h-recht">
-  <h2 id="h-recht"><span class="num">6.</span>Rechtsgrundlagen (DSGVO)</h2>
-  <ul>
-    <li><strong>Art. 6 Abs. 1 lit. b DSGVO</strong> — die Verarbeitung ist für die von dir angeforderte Bestellung des Gutscheins und das Einlösen erforderlich (Vertrag bzw. Vertragsanbahnung mit dem Shop).</li>
-    <li><strong>Art. 6 Abs. 1 lit. a DSGVO</strong> — der Zugriff auf dein Gmail-Postfach erfolgt auf deine Veranlassung und mit deiner Einwilligung über die Google-Berechtigung; du kannst sie jederzeit in deinem Google-Konto widerrufen.</li>
-    <li><strong>Art. 6 Abs. 1 lit. f DSGVO</strong> — berechtigtes Interesse an der Bereitstellung einer rein lokalen, sicheren Funktion (Speicherung nur auf deinem Gerät, Schutz vor unbefugtem Zugriff).</li>
-  </ul>
-  <p>Du bist nicht verpflichtet, Daten anzugeben. Ohne Name, E-Mail und Karte kann der Helfer aber keinen Gutschein kaufen; ohne Gmail-Zugriff kannst du den Code nur von Hand eintragen.</p>
-</section>
-
-<section id="loeschung" aria-labelledby="h-loeschung">
-  <h2 id="h-loeschung"><span class="num">7.</span>Speicherdauer und Löschung</h2>
-  <p>Alle Daten bleiben so lange gespeichert, bis du sie löschst. Der Entwickler hat keine Kopien und kann nichts für dich löschen oder wiederherstellen.</p>
-
-  <h3>Einzelne Angaben löschen</h3>
-  <ul>
-    <li>Karte: in der Einrichtungsseite der Erweiterung auf <strong>„Karte entfernen“</strong> klicken (löscht <code>card.json</code>).</li>
-    <li>Gutschein-Karten: in der lokalen Helfer-Seite (<code>http://127.0.0.1:18765/</code>) einzelne Karten entfernen.</li>
-    <li>Gmail-Zugriff: unter <a href="https://myaccount.google.com/permissions" rel="noopener noreferrer">myaccount.google.com/permissions</a> den Zugriff widerrufen und <code>~/.cb-voucher/google_token.json</code> löschen.</li>
-  </ul>
-
-  <h3>Alles löschen</h3>
-  <ol>
-    <li>Helfer beenden (falls als Startprogramm eingerichtet):
-<pre><code>launchctl bootout gui/$(id -u)/com.cb-voucher.daemon
-rm ~/Library/LaunchAgents/com.cb-voucher.daemon.plist</code></pre>
-    </li>
-    <li>Ordner mit allen Daten entfernen (<strong>endgültig</strong> — notiere vorher offene Gutschein-Codes, falls noch Guthaben besteht):
-<pre><code>rm -rf ~/.cb-voucher</code></pre>
-      Damit sind Geldbörse, Profil, Karte, Gmail-Token, Chrome-Profil, Protokolle und Screenshots gelöscht.
-    </li>
-    <li>Erweiterung unter <code>chrome://extensions</code> entfernen.</li>
-  </ol>
-  <div class="note">
-    <p><strong>Hinweis zu Sicherungen:</strong> Wenn du macOS-Backups (Time Machine oder iCloud-Laufwerk) nutzt, können gelöschte Dateien dort noch eine Zeit lang liegen. Das liegt außerhalb des Einflusses des Entwicklers; lösche in diesem Fall auch die Sicherungskopie oder warte, bis sie überschrieben wird.</p>
-  </div>
-</section>
-
-<section id="sicherheit" aria-labelledby="h-sicherheit">
-  <h2 id="h-sicherheit"><span class="num">8.</span>Sicherheit und ehrliche Grenzen</h2>
-  <h3>Was der Helfer tut</h3>
-  <ul>
-    <li>Ordner <code>~/.cb-voucher</code> mit <code>0700</code>, Dateien mit <code>0600</code> (nur dein Benutzerkonto).</li>
-    <li>Der Helfer bindet nur an <code>127.0.0.1</code> und ist damit nicht aus dem Netz erreichbar.</li>
-    <li>Gutschein-Codes werden nicht in Protokolle geschrieben; die Erweiterung bekommt vom Helfer nur eine maskierte Karte (Marke, letzte vier Ziffern, Ablaufdatum) angezeigt.</li>
-    <li>Die Zahlung wird nicht ohne deinen Start-Klick ausgelöst; bei 3-D-Secure bestätigst du ggf. in deiner Banking-App.</li>
-  </ul>
-  <h3>Was du wissen solltest</h3>
-  <ul>
-    <li>Kartendaten und Gutschein-Codes liegen als Klartext in JSON-Dateien. Sie sind durch die Dateirechte und dein Benutzerpasswort geschützt, <strong>nicht</strong> durch eine zusätzliche Verschlüsselung. Wer Zugriff auf dein angemeldetes Benutzerkonto hat, kann sie lesen. Aktiviere FileVault (Festplattenverschlüsselung) und sperre deinen Mac, wenn du ihn verlässt.</li>
-    <li>Der lokale Helfer hat keine eigene Anmeldung. Zwar ist er nur über <code>127.0.0.1</code> erreichbar, andere Programme auf demselben Mac könnten ihn aber ansprechen. Installiere keine unbekannte Software auf dem Gerät, auf dem der Helfer läuft.</li>
-    <li>Der Helfer öffnet für den Kauf ein sichtbares Chrome-Fenster mit eigenem Profil. Schließe es, wenn du nicht kaufst, und melde dich im Mitarbeiterportal ab, wenn du das Gerät weitergibst.</li>
-    <li>Die Erweiterung ist nur so sicher wie dein Gmail-Konto: Schütze es mit zwei Faktoren und prüfe regelmäßig unter <a href="https://myaccount.google.com/permissions" rel="noopener noreferrer">myaccount.google.com/permissions</a>, welche Zugriffe aktiv sind.</li>
-  </ul>
-</section>
-
-<section id="rechte" aria-labelledby="h-rechte">
-  <h2 id="h-rechte"><span class="num">9.</span>Deine Rechte</h2>
-  <p>Soweit die DSGVO gilt, hast du das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21) sowie das Recht, eine erteilte Einwilligung jederzeit zu widerrufen (Art. 7 Abs. 3). Da der Entwickler keine personenbezogenen Daten von dir speichert, laufen Auskunfts- und Löschwünsche in der Regel ins Leere — die Daten liegen bei dir und werden von dir selbst gelöscht (Abschnitt 7). Du kannst dich in jedem Fall unter <a href="mailto:ivanescamillardz@gmail.com">ivanescamillardz@gmail.com</a> melden. Außerdem hast du das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77), etwa der Behörde an deinem Wohnsitz.</p>
-</section>
-
-<section id="werbung" aria-labelledby="h-werbung">
-  <h2 id="h-werbung"><span class="num">10.</span>Keine Werbung, kein Tracking</h2>
-  <p>Die Erweiterung und der Helfer enthalten keine Werbung, keine Affiliate-Links, keine Analyse-Dienste (kein Google Analytics, kein Matomo, keine Crash-Reports an Dritte) und kein Tracking über Websites hinweg. Es gibt keine Cookies des Entwicklers.</p>
-</section>
-
-<section id="aenderungen" aria-labelledby="h-aenderungen">
-  <h2 id="h-aenderungen"><span class="num">11.</span>Änderungen dieser Erklärung</h2>
-  <p>Wenn sich die Funktionen oder die Datenverarbeitung ändern, passe ich diese Erklärung an und aktualisiere das Datum oben. Die jeweils aktuelle Fassung ist die, die mit der Erweiterung ausgeliefert bzw. unter der im Chrome Web Store angegebenen Adresse veröffentlicht wird. Wesentliche Änderungen werden im Änderungsverlauf im Projekt vermerkt.</p>
-</section>
-
-<hr>
-
-<section id="english" class="en" lang="en" aria-labelledby="h-en">
-  <span class="langtag">English</span>
-  <h2 id="h-en">Privacy policy — summary</h2>
-  <p>Gutschein-Helfer is a Chrome extension plus a small companion helper that runs on the user’s own Mac. There is <strong>no developer-operated server</strong>: nothing is sent to the developer, and there is no analytics, telemetry, advertising or selling/sharing of data.</p>
-
-  <h3>Data processed (all stored locally on the user’s Mac in <code>~/.cb-voucher</code>, owner-only permissions, folder 0700 / files 0600)</h3>
-  <ul>
-    <li>First and last name, delivery email address, and optionally a billing address (<code>profile.json</code>) — used to order the gift card from the shop.</li>
-    <li>Payment card holder, card number and expiry date (<code>card.json</code>) — used only to pay for the gift card at the shop’s checkout; the helper exposes only a masked card (brand, last four digits, expiry) to the extension. The CVC is kept in memory only and never written to disk.</li>
-    <li>Gift-card codes: card number, PIN, value and remaining balance (<code>wallet.json</code>) — used to redeem the card in the user’s Uber account and to show the balance.</li>
-    <li>Gmail OAuth token with the <code>gmail.readonly</code> scope (<code>google_token.json</code>) — lets the helper search the user’s own mailbox for gift-card emails from the shop and read the code from them.</li>
-    <li>The employee-benefits portal login session, in a separate local Chrome profile (<code>chrome-profile/</code>). The user logs in themselves; the helper never reads or stores the portal password.</li>
-    <li>Helper logs, screenshots and debug reports (<code>daemon.log</code>, <code>daemon.err.log</code>, <code>shots/</code>, <code>debug_reports.jsonl</code>).</li>
-  </ul>
-
-  <h3>Where data goes</h3>
-  <p>Only directly to the services the user chooses — the voucher shop <strong>vouchers-at-work.com</strong> and its payment page (Mollie) for the order and payment, the user’s <strong>Gmail</strong> account via the Google API (read-only), and <strong>Uber / Uber Eats</strong> to redeem the gift card and apply the balance at checkout. Installation and updates go through the Chrome Web Store (Google). No developer server, no analytics, no telemetry, no sale or sharing with anyone else. No profiling or automated decision-making.</p>
-
-  <h3>Retention and deletion</h3>
-  <p>Data is kept until the user deletes it. Deleting the folder <code>~/.cb-voucher</code> removes wallet, profile, card, Gmail token, Chrome profile, logs and screenshots; the extension can be removed in <code>chrome://extensions</code>; Gmail access can be revoked at <a href="https://myaccount.google.com/permissions" rel="noopener noreferrer">myaccount.google.com/permissions</a>. The developer holds no copy and cannot delete or recover anything on the user’s behalf.</p>
-
-  <h3>Security</h3>
-  <p>Files are protected by owner-only file permissions and the user’s macOS account, but they are <strong>not additionally encrypted</strong> — full-disk encryption (FileVault) and a locked screen are recommended. The local helper has no login of its own; it listens only on <code>127.0.0.1</code> and is not reachable from the internet.</p>
-
-  <h3>Legal basis (GDPR)</h3>
-  <p>Art. 6(1)(b) for the requested purchase, Art. 6(1)(a) for Gmail access (revocable at any time), Art. 6(1)(f) for providing a purely local, secure tool.</p>
-
-  <h3>Contact</h3>
-  <p><a href="mailto:ivanescamillardz@gmail.com">ivanescamillardz@gmail.com</a></p>
-
-  <h3>Independence</h3>
-  <p>Gutschein-Helfer is an independent private project and is not affiliated with, endorsed by or connected to DHL, Corporate Benefits, Vouchers-at-Work, Uber, Uber Eats or Lieferando.</p>
-</section>
-
-<footer class="doc">
-  <p>Gutschein-Helfer · Datenschutzerklärung · Stand 20. Dezember 2026 · Version 0.7.1 · <a href="mailto:ivanescamillardz@gmail.com">ivanescamillardz@gmail.com</a></p>
-</footer>
-
-</div>
+  <footer>
+    Gutschein-Helfer · Datenschutzerklärung · Stand 20. Dezember 2026 · Version 2.0.0 ·
+    <a href="mailto:ivanescamillardz@gmail.com">ivanescamillardz@gmail.com</a>
+  </footer>
+</main>
 </body>
 </html>
